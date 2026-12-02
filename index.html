@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AXIOM - AI-платформа для обучения</title>
+    <style>
+        :root {
+            --primary: #2563eb;
+            --dark: #1e293b;
+            --light: #f8fafc;
+        }
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            margin: 0;
+            background-color: var(--light);
+            color: var(--dark);
+            line-height: 1.6;
+        }
+        header {
+            background-color: white;
+            padding: 20px 50px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+        }
+        .logo { font-size: 24px; font-weight: bold; color: var(--primary); }
+        .hero {
+            text-align: center;
+            padding: 100px 20px;
+            background: linear-gradient(135deg, #1e293b 0%, #0f172a 100%);
+            color: white;
+        }
+        .hero h1 { font-size: 48px; margin-bottom: 20px; }
+        .hero p { font-size: 20px; opacity: 0.8; max-width: 800px; margin: 0 auto 40px; }
+        .btn {
+            display: inline-block;
+            background-color: var(--primary);
+            color: white;
+            padding: 15px 40px;
+            text-decoration: none;
+            border-radius: 30px;
+            font-size: 18px;
+            font-weight: bold;
+            transition: 0.3s;
+        }
+        .btn:hover { background-color: #1d4ed8; transform: translateY(-2px); }
+        .features {
+            display: flex;
+            justify-content: center;
+            gap: 30px;
+            padding: 80px 20px;
+            flex-wrap: wrap;
+        }
+        .card {
+            background: white;
+            padding: 30px;
+            border-radius: 15px;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.05);
+            width: 300px;
+            text-align: center;
+        }
+        .card h3 { color: var(--primary); margin-top: 0; }
+        .how-it-works {
+            background-color: #e2e8f0;
+            padding: 80px 20px;
+            text-align: center;
+        }
+        .steps {
+            display: flex;
+            justify-content: center;
+            gap: 40px;
+            margin-top: 40px;
+            flex-wrap: wrap;
+        }
+        .step { max-width: 250px; }
+        .step-num {
+            background: var(--primary);
+            color: white;
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 15px;
+            font-weight: bold;
+            font-size: 20px;
+        }
+        footer {
+            text-align: center;
+            padding: 40px;
+            background-color: var(--dark);
+            color: white;
+            font-size: 14px;
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <div class="logo">AXIOM</div>
+        <div>AI-платформа для обучения</div>
+    </header>
+
+    <section class="hero">
+        <h1>Найди своего идеального репетитора</h1>
+        <p>Пройди AI-диагностику, найди пробелы в знаниях и получи персональный курс от лучших преподавателей Казахстана.</p>
+        <a href="https://t.me/ТВОЙ_БОТ_ЗДЕСЬ" class="btn">Пройти тест в Telegram</a>
+    </section>
+
+    <section class="features">
+        <div class="card">
+            <h3>🎯 Карта пробелов</h3>
+            <p>ИИ найдет истинную причину отставания. Если проблема в 7 классе, мы проверим базу 5-6 классов.</p>
+        </div>
+        <div class="card">
+            <h3>🛡 Анти-списывание</h3>
+            <p>Наш бот не дает готовых ответов. Он задает наводящие вопросы, заставляя ученика думать.</p>
+        </div>
+        <div class="card">
+            <h3>🔥 Огонь знаний</h3>
+            <p>Ежедневные задания, стрики, лайфхаки и скидки на курсы. Учиться станет так же интересно, как играть.</p>
+        </div>
+    </section>
+
+    <section class="how-it-works">
+        <h2>Как это работает?</h2>
+        <div class="steps">
+            <div class="step">
+                <div class="step-num">1</div>
+                <h3>Диагностика</h3>
+                <p>Бот проводит тест на профориентацию и уровень знаний.</p>
+            </div>
+            <div class="step">
+                <div class="step-num">2</div>
+                <h3>Подбор</h3>
+                <p>Алгоритм подбирает курс и репетитора, прошедшего строгий отбор.</p>
+            </div>
+            <div class="step">
+                <div class="step-num">3</div>
+                <h3>Обучение</h3>
+                <p>Курс по неделям с ИИ-помощником, который проверяет ДЗ по фото.</p>
+            </div>
+        </div>
+    </section>
+
+    <footer>
+        <p>© 2026 AXIOM. StartUp Project AI. Все права защищены.</p>
+    </footer>
+
+</body>
+</html>
