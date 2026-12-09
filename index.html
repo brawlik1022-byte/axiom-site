@@ -4,22 +4,18 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>AXIOM — AI-платформа для подбора репетиторов</title>
-    <!-- Подключаем красивый шрифт от Google -->
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;800&display=swap" rel="stylesheet">
     <style>
         :root {
-            --primary: #4F46E5; /* Современный индиго */
+            --primary: #4F46E5;
             --primary-hover: #4338CA;
             --dark: #0F172A;
             --light: #F8FAFC;
             --text-gray: #64748B;
+            --success: #10B981;
         }
         
-        * {
-            margin: 0;
-            padding: 0;
-            box-sizing: border-box;
-        }
+        * { margin: 0; padding: 0; box-sizing: border-box; }
 
         body {
             font-family: 'Inter', sans-serif;
@@ -31,233 +27,120 @@
 
         /* Навигация */
         header {
-            position: fixed;
-            top: 0;
-            width: 100%;
-            background: rgba(255, 255, 255, 0.9);
-            backdrop-filter: blur(10px);
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            padding: 20px 8%;
-            z-index: 1000;
-            box-shadow: 0 1px 3px rgba(0,0,0,0.05);
+            position: fixed; top: 0; width: 100%;
+            background: rgba(255, 255, 255, 0.9); backdrop-filter: blur(10px);
+            display: flex; justify-content: space-between; align-items: center;
+            padding: 20px 8%; z-index: 1000; box-shadow: 0 1px 3px rgba(0,0,0,0.05);
         }
         
-        .logo {
-            font-size: 24px;
-            font-weight: 800;
-            color: var(--dark);
-            letter-spacing: -0.5px;
-            display: flex;
-            align-items: center;
-            gap: 8px;
-        }
-        
-        .logo-icon {
-            width: 30px;
-            height: 30px;
-            background: var(--primary);
-            border-radius: 8px;
-            display: inline-block;
-        }
+        .logo { font-size: 24px; font-weight: 800; display: flex; align-items: center; gap: 8px; }
+        .logo-icon { width: 30px; height: 30px; background: var(--primary); border-radius: 8px; }
 
         .nav-btn {
-            background: var(--primary);
-            color: white;
-            padding: 10px 24px;
-            border-radius: 8px;
-            text-decoration: none;
-            font-weight: 600;
-            transition: 0.3s;
+            background: var(--primary); color: white; padding: 10px 24px;
+            border-radius: 8px; text-decoration: none; font-weight: 600; transition: 0.3s;
         }
         .nav-btn:hover { background: var(--primary-hover); transform: translateY(-2px); }
 
-        /* Главный экран (Hero) */
+        /* Главный экран */
         .hero {
-            min-height: 100vh;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            text-align: center;
-            padding: 120px 20px 60px;
+            min-height: 100vh; display: flex; align-items: center; justify-content: center;
+            text-align: center; padding: 120px 20px 60px;
             background: radial-gradient(circle at top, #E0E7FF 0%, var(--light) 50%);
-            position: relative;
         }
 
-        .hero-content {
-            max-width: 800px;
-            z-index: 2;
-        }
+        .hero-content { max-width: 800px; z-index: 2; }
 
         .badge {
-            background: rgba(79, 70, 229, 0.1);
-            color: var(--primary);
-            padding: 6px 16px;
-            border-radius: 20px;
-            font-size: 14px;
-            font-weight: 600;
-            margin-bottom: 24px;
-            display: inline-block;
+            background: rgba(79, 70, 229, 0.1); color: var(--primary);
+            padding: 6px 16px; border-radius: 20px; font-size: 14px; font-weight: 600; margin-bottom: 24px; display: inline-block;
         }
 
-        .hero h1 {
-            font-size: 56px;
-            font-weight: 800;
-            line-height: 1.1;
-            margin-bottom: 24px;
-            letter-spacing: -1px;
-        }
-
-        .hero h1 span {
-            color: var(--primary);
-        }
-
-        .hero p {
-            font-size: 20px;
-            color: var(--text-gray);
-            margin-bottom: 40px;
-            max-width: 600px;
-            margin-left: auto;
-            margin-right: auto;
-        }
+        .hero h1 { font-size: 56px; font-weight: 800; line-height: 1.1; margin-bottom: 24px; letter-spacing: -1px; }
+        .hero h1 span { color: var(--primary); }
+        .hero p { font-size: 20px; color: var(--text-gray); margin-bottom: 40px; max-width: 600px; margin-left: auto; margin-right: auto; }
 
         .main-btn {
-            display: inline-flex;
-            align-items: center;
-            gap: 10px;
-            background: var(--primary);
-            color: white;
-            padding: 18px 40px;
-            border-radius: 12px;
-            text-decoration: none;
-            font-size: 18px;
-            font-weight: 600;
-            transition: all 0.3s ease;
-            box-shadow: 0 10px 20px -10px var(--primary);
+            display: inline-flex; align-items: center; gap: 10px;
+            background: var(--primary); color: white; padding: 18px 40px;
+            border-radius: 12px; text-decoration: none; font-size: 18px; font-weight: 600;
+            transition: all 0.3s ease; box-shadow: 0 10px 20px -10px var(--primary);
         }
+        .main-btn:hover { background: var(--primary-hover); transform: translateY(-3px); box-shadow: 0 15px 25px -10px var(--primary); }
 
-        .main-btn:hover {
-            background: var(--primary-hover);
-            transform: translateY(-3px);
-            box-shadow: 0 15px 25px -10px var(--primary);
-        }
-
-        /* Секция с преимуществами */
-        .features {
-            padding: 100px 8%;
-            background: white;
-        }
-
-        .section-title {
-            text-align: center;
-            font-size: 36px;
-            font-weight: 800;
-            margin-bottom: 60px;
-        }
-
+        /* Общие стили секций */
+        section { padding: 100px 8%; }
+        .section-title { text-align: center; font-size: 36px; font-weight: 800; margin-bottom: 60px; }
+        
         .grid {
-            display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
-            gap: 30px;
-            max-width: 1200px;
-            margin: 0 auto;
+            display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px; max-width: 1200px; margin: 0 auto;
         }
 
+        /* Преимущества */
+        .features { background: white; }
         .card {
-            background: var(--light);
-            padding: 40px;
-            border-radius: 20px;
-            border: 1px solid #E2E8F0;
-            transition: all 0.3s ease;
+            background: var(--light); padding: 40px; border-radius: 20px;
+            border: 1px solid #E2E8F0; transition: all 0.3s ease;
         }
+        .card:hover { transform: translateY(-5px); box-shadow: 0 20px 40px -20px rgba(0,0,0,0.1); border-color: var(--primary); }
+        .card-icon { width: 50px; height: 50px; background: rgba(79, 70, 229, 0.1); border-radius: 12px; display: flex; align-items: center; justify-content: center; font-size: 24px; margin-bottom: 24px; }
+        .card h3 { font-size: 20px; font-weight: 700; margin-bottom: 12px; }
+        .card p { color: var(--text-gray); font-size: 16px; }
 
-        .card:hover {
-            transform: translateY(-5px);
-            box-shadow: 0 20px 40px -20px rgba(0,0,0,0.1);
-            border-color: var(--primary);
-        }
-
-        .card-icon {
-            width: 50px;
-            height: 50px;
-            background: rgba(79, 70, 229, 0.1);
-            border-radius: 12px;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            font-size: 24px;
-            margin-bottom: 24px;
-        }
-
-        .card h3 {
-            font-size: 20px;
-            font-weight: 700;
-            margin-bottom: 12px;
-        }
-
-        .card p {
-            color: var(--text-gray);
-            font-size: 16px;
-        }
-
-        /* Как это работает */
-        .how-it-works {
-            padding: 100px 8%;
-            background: var(--dark);
-            color: white;
-            text-align: center;
-        }
-
-        .how-it-works .section-title {
-            color: white;
-        }
-
-        .steps {
-            display: flex;
-            justify-content: center;
-            gap: 40px;
-            max-width: 1000px;
-            margin: 0 auto;
-            flex-wrap: wrap;
-        }
-
-        .step {
-            flex: 1;
-            min-width: 250px;
-            text-align: center;
-        }
-
-        .step-num {
-            width: 60px;
-            height: 60px;
-            background: var(--primary);
-            border-radius: 50%;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            font-size: 24px;
-            font-weight: 800;
-            margin: 0 auto 20px;
-        }
-
+        /* Как это работает (Темный фон) */
+        .how-it-works { background: var(--dark); color: white; text-align: center; }
+        .how-it-works .section-title { color: white; }
+        .steps { display: flex; justify-content: center; gap: 40px; max-width: 1000px; margin: 0 auto; flex-wrap: wrap; }
+        .step { flex: 1; min-width: 250px; }
+        .step-num { width: 60px; height: 60px; background: var(--primary); border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 24px; font-weight: 800; margin: 0 auto 20px; }
         .step h3 { margin-bottom: 10px; font-size: 20px; }
         .step p { color: #94A3B8; font-size: 16px; }
 
-        /* Футер */
-        footer {
-            padding: 40px;
-            text-align: center;
-            background: #020617;
-            color: #64748B;
-            font-size: 14px;
-        }
+        /* Блок HR-отбора */
+        .hr-check { background: white; }
+        .hr-content { display: flex; align-items: center; gap: 50px; max-width: 1200px; margin: 0 auto; flex-wrap: wrap; }
+        .hr-text { flex: 1; min-width: 300px; }
+        .hr-text h2 { font-size: 36px; font-weight: 800; margin-bottom: 20px; }
+        .hr-text p { color: var(--text-gray); margin-bottom: 20px; font-size: 18px; }
+        .check-list { list-style: none; }
+        .check-list li { font-size: 18px; margin-bottom: 15px; display: flex; align-items: center; gap: 10px; font-weight: 600; }
+        .check-list li::before { content: "✅"; font-size: 20px; }
+        
+        .hr-image { flex: 1; min-width: 300px; background: var(--light); border-radius: 20px; padding: 40px; text-align: center; border: 2px dashed #CBD5E1; }
+        .hr-image h3 { font-size: 48px; font-weight: 800; color: var(--primary); }
+        .hr-image p { font-weight: 600; color: var(--text-gray); text-transform: uppercase; letter-spacing: 1px; font-size: 14px; }
 
-        /* Адаптивность для телефонов */
+        /* Отзывы */
+        .testimonials { background: var(--light); }
+        .review-card {
+            background: white; padding: 30px; border-radius: 20px; box-shadow: 0 4px 6px rgba(0,0,0,0.05);
+        }
+        .stars { color: #FBBF24; font-size: 20px; margin-bottom: 15px; }
+        .review-text { font-style: italic; color: var(--text-gray); margin-bottom: 20px; }
+        .reviewer { display: flex; align-items: center; gap: 15px; }
+        .avatar { width: 50px; height: 50px; border-radius: 50%; background: var(--primary); color: white; display: flex; align-items: center; justify-content: center; font-weight: bold; font-size: 20px; }
+        .reviewer-info h4 { margin: 0; font-size: 16px; }
+        .reviewer-info p { margin: 0; font-size: 14px; color: var(--text-gray); }
+
+        /* Призыв (CTA) */
+        .cta { background: var(--primary); color: white; text-align: center; }
+        .cta h2 { font-size: 40px; font-weight: 800; margin-bottom: 20px; }
+        .cta p { font-size: 20px; margin-bottom: 40px; opacity: 0.9; }
+        .cta-btn {
+            display: inline-block; background: white; color: var(--primary); padding: 16px 40px;
+            border-radius: 12px; text-decoration: none; font-size: 18px; font-weight: 700; transition: 0.3s;
+        }
+        .cta-btn:hover { transform: scale(1.05); box-shadow: 0 10px 20px rgba(0,0,0,0.2); }
+
+        /* Футер */
+        footer { padding: 40px; text-align: center; background: #020617; color: #64748B; font-size: 14px; }
+
         @media (max-width: 768px) {
             .hero h1 { font-size: 36px; }
             .hero p { font-size: 16px; }
             header { padding: 15px 5%; }
+            .hr-content { flex-direction: column; }
         }
     </style>
 </head>
@@ -271,6 +154,7 @@
         <a href="https://t.me/MathandPhys_Education_bot?start=site" class="nav-btn">Открыть в Telegram</a>
     </header>
 
+    <!-- Главный экран -->
     <section class="hero">
         <div class="hero-content">
             <div class="badge">🚀 AI-платформа нового поколения</div>
@@ -283,6 +167,7 @@
         </div>
     </section>
 
+    <!-- Преимущества -->
     <section class="features">
         <h2 class="section-title">Почему выбирают AXIOM?</h2>
         <div class="grid">
@@ -292,18 +177,39 @@
                 <p>Наш ИИ проанализирует ответы и точно скажет, какие темы из прошлых классов нужно подтянуть, чтобы двигаться дальше.</p>
             </div>
             <div class="card">
-                <div class="card-icon">🛡️</div>
-                <h3>Строгий отбор</h3>
-                <p>На платформе только проверенные репетиторы. Мы оцениваем диплом, баллы ЕНТ и реальные результаты учеников.</p>
-            </div>
-            <div class="card">
                 <div class="card-icon">🔥</div>
                 <h3>Огонь знаний</h3>
                 <p>Учиться станет интересно. Ежедневные задания, серии побед (стрики) и скидки на обучение за активность.</p>
             </div>
+            <div class="card">
+                <div class="card-icon">🤖</div>
+                <h3>Анти-списывание</h3>
+                <p>Бот не дает готовых ответов. Он задает наводящие вопросы, заставляя ученика думать и понимать суть.</p>
+            </div>
         </div>
     </section>
 
+    <!-- HR-отбор (Наше преимущество) -->
+    <section class="hr-check">
+        <div class="hr-content">
+            <div class="hr-text">
+                <h2>Строгий отбор репетиторов</h2>
+                <p>Мы не пускаем на платформу всех подряд. Прежде чем преподаватель начнет работать с учениками, он проходит проверку:</p>
+                <ul class="check-list">
+                    <li>Проверка диплома и ВУЗа</li>
+                    <li>Подтверждение баллов ЕНТ</li>
+                    <li>Прохождение методического теста</li>
+                    <li>Запись видео-визитки</li>
+                </ul>
+            </div>
+            <div class="hr-image">
+                <h3>1 из 10</h3>
+                <p>репетиторов проходит наш отбор</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Как это работает -->
     <section class="how-it-works">
         <h2 class="section-title">Всего 3 шага до результата</h2>
         <div class="steps">
@@ -323,6 +229,53 @@
                 <p>Занимайся с лучшими преподавателями по индивидуальному плану и отслеживай прогресс.</p>
             </div>
         </div>
+    </section>
+
+    <!-- Отзывы -->
+    <section class="testimonials">
+        <h2 class="section-title">Отзывы родителей и учеников</h2>
+        <div class="grid">
+            <div class="review-card">
+                <div class="stars">★★★★★</div>
+                <p class="review-text">"Бот сразу показал, что у сына проблемы с алгеброй еще с 6 класса. Мы взяли репетитора на AXIOM, и за месяц оценки выросли до 4 и 5!"</p>
+                <div class="reviewer">
+                    <div class="avatar">А</div>
+                    <div class="reviewer-info">
+                        <h4>Айгуль</h4>
+                        <p>Мама ученика 8 класса</p>
+                    </div>
+                </div>
+            </div>
+            <div class="review-card">
+                <div class="stars">★★★★★</div>
+                <p class="review-text">"Очень крутая фишка с "Огоньком". Раньше сына было не заставить учиться, а теперь он сам заходит в бота каждый день, чтобы решить задачку и получить скидку."</p>
+                <div class="reviewer">
+                    <div class="avatar">С</div>
+                    <div class="reviewer-info">
+                        <h4>Серик</h4>
+                        <p>Папа ученика 9 класса</p>
+                    </div>
+                </div>
+            </div>
+            <div class="review-card">
+                <div class="stars">★★★★★</div>
+                <p class="review-text">"Классно, что учителя проходят строгий отбор. Мы попали к преподавателю с КазНУ, который реально объясняет физику на пальцах."</p>
+                <div class="reviewer">
+                    <div class="avatar">Д</div>
+                    <div class="reviewer-info">
+                        <h4>Динара</h4>
+                        <p>Ученица 11 класса</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Призыв к действию -->
+    <section class="cta">
+        <h2>Готов узнать свой истинный уровень?</h2>
+        <p>Это бесплатно и займет всего 5 минут. ИИ уже ждет тебя.</p>
+        <a href="https://t.me/MathandPhys_Education_bot?start=site" class="cta-btn">Начать диагностику</a>
     </section>
 
     <footer>
